@@ -1,6 +1,7 @@
 // Primary colors
 $primary-color: #006eef;
 $primary-dark: #026987;
+$primary-light: #e6f2ff;
 
 // Secondary colors
 $secondary-color: #c48c46;
@@ -8,16 +9,22 @@ $secondary-color: #c48c46;
 // Neutral colors
 $text-primary: #161c24;
 $text-secondary: #475765;
+$text-color: #161c24; // Alias for text-primary
+$text-light: #666666; // Alias for text-gray
 $text-gray: #666;
 $text-light-gray: #999;
 
 // Background colors
+$background-color: #f8f9fb; // Alias for bg-light
 $bg-light: #f8f9fb;
 $bg-gray: #f0f1f3;
 $bg-dark-gray: #e2e7ed;
 
 // Border colors
 $border-gray: #e0e0e0;
+$border-color: #e0e0e0;
+$border-light: #f0f0f0;
+$text-tertiary: #a0a0a0;
 
 // State colors
 $white: #ffffff;

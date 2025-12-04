@@ -1,0 +1,513 @@
+@import '../../Utils/Color.scss';
+
+@mixin xs {
+  @media (max-width: 767px) {
+    @content;
+  }
+}
+@mixin m {
+  @media (min-width: 768px) and (max-width: 1279px) {
+    @content;
+  }
+}
+@mixin xl {
+  @media (min-width: 1280px) {
+    @content;
+  }
+}
+
+.background {
+  background: rgba(248, 249, 251, 1);
+  min-height: calc(100vh - 200px);
+}
+
+.wishlist {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: 60px;
+  padding-bottom: 100px;
+
+  @include m {
+    width: 96.56%;
+    padding-top: 40px;
+  }
+
+  @include xs {
+    width: 92.27%;
+    padding-top: 20px;
+  }
+
+  &__name {
+    font-weight: 500;
+    font-size: 42px;
+    line-height: 56px;
+    color: rgba(2, 105, 135, 1);
+
+    @include m {
+      font-weight: 500;
+      font-size: 32px;
+      line-height: 44px;
+    }
+
+    @include xs {
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 32px;
+    }
+  }
+
+  &__content {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+    &-list {
+      width: 100%;
+      background-color: rgba(246, 246, 246, 1);
+      padding: 40px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+
+      @include xs {
+        padding: 28px 16px;
+      }
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid $border-gray;
+
+    @include xs {
+      display: none;
+    }
+
+    &-select {
+      width: 50%;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+
+      &-checkbox {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        border: 1px solid rgba(142, 155, 166, 1);
+        background-color: white;
+        cursor: pointer;
+      }
+
+      &-text {
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 24px;
+        color: rgba(22, 28, 36, 1);
+      }
+    }
+
+    &-price {
+      width: 25%;
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 24px;
+      color: rgba(22, 28, 36, 1);
+      text-align: center;
+    }
+
+    &-actions {
+      width: 25%;
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 24px;
+      color: rgba(22, 28, 36, 1);
+      text-align: center;
+    }
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    margin-top: 20px;
+
+    @include xs {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    &-info {
+      font-size: 16px;
+      font-weight: 600;
+      color: $text-primary;
+    }
+
+    &-actions {
+      display: flex;
+      gap: 12px;
+
+      @include xs {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      button {
+        padding: 10px 24px;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+
+        @include xs {
+          width: 100%;
+        }
+      }
+
+      .remove-selected-btn {
+        background: white;
+        border: 1px solid #e74c3c !important;
+        color: #e74c3c;
+
+        &:hover {
+          background: #fee;
+        }
+      }
+
+      .add-selected-btn {
+        background: $primary-color;
+        color: white;
+
+        &:hover {
+          background: $primary-dark;
+        }
+      }
+    }
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    background: white;
+    border-radius: 8px;
+
+    img {
+      width: 200px;
+      margin-bottom: 24px;
+      opacity: 0.7;
+
+      @include xs {
+        width: 150px;
+      }
+    }
+
+    &-text {
+      font-size: 18px;
+      color: $text-gray;
+      margin-bottom: 24px;
+
+      @include xs {
+        font-size: 16px;
+      }
+    }
+
+    &-button {
+      padding: 12px 32px;
+      background: $primary-color;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+
+      &:hover {
+        background: $primary-dark;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 110, 239, 0.3);
+      }
+    }
+  }
+}
+
+.wishlist-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  transition: all 0.2s;
+
+  @include xs {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &.selected {
+    border: 2px solid $primary-color;
+    box-shadow: 0 2px 8px rgba(0, 110, 239, 0.15);
+  }
+
+  &__checkbox {
+    display: flex;
+    align-items: center;
+
+    @include xs {
+      align-self: flex-start;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      border-radius: 4px;
+      border: 1px solid rgba(142, 155, 166, 1);
+    }
+  }
+
+  &__product {
+    flex: 1;
+    display: flex;
+    gap: 16px;
+    cursor: pointer;
+    min-width: 0;
+
+    @include xs {
+      width: 100%;
+    }
+  }
+
+  &__image {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: $bg-light;
+
+    @include xs {
+      width: 100px;
+      height: 100px;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #ff4757;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .price-change-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: white;
+
+      &.decrease {
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+      }
+
+      &.increase {
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+      }
+    }
+  }
+
+  &__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &__brand {
+    font-size: 12px;
+    color: $text-gray;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  &__name {
+    font-size: 16px;
+    font-weight: 600;
+    color: $text-primary;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    @include xs {
+      font-size: 15px;
+    }
+  }
+
+  &__type {
+    font-size: 13px;
+    color: $text-gray;
+  }
+
+  &__time {
+    font-size: 12px;
+    color: $text-gray;
+    margin-top: 4px;
+  }
+
+  &__price {
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    @include xs {
+      width: 100%;
+      align-items: flex-start;
+      padding-left: 30px;
+    }
+
+    .current-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: $primary-color;
+    }
+
+    .old-price {
+      font-size: 14px;
+      color: $text-gray;
+      text-decoration: line-through;
+    }
+
+    .price-change {
+      font-size: 13px;
+      font-weight: 600;
+
+      &.decrease {
+        color: #27ae60;
+      }
+
+      &.increase {
+        color: #e74c3c;
+      }
+    }
+  }
+
+  &__actions {
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    @include xs {
+      width: 100%;
+    }
+
+    button {
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .add-to-cart-btn {
+      background: $primary-color;
+      color: white;
+
+      &:hover:not(:disabled) {
+        background: $primary-dark;
+      }
+
+      &:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+    }
+
+    .remove-btn {
+      background: white;
+      border: 1px solid $border-gray !important;
+      color: $text-gray;
+
+      &:hover {
+        border-color: #e74c3c !important;
+        color: #e74c3c;
+        background: #fee;
+      }
+    }
+  }
+}
+
+.wishlist-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 40px 20px;
+
+  .loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid $border-gray;
+    border-top-color: $primary-color;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  p {
+    margin-top: 16px;
+    color: $text-gray;
+    font-size: 16px;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
