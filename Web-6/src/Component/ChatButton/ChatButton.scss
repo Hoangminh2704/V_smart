@@ -1,3 +1,4 @@
+@use 'sass:color';
 @import '../../Utils/Color.scss';
 
 .chatButton {
@@ -28,7 +29,7 @@
   &:hover {
     transform: scale(1.1) translateY(-2px);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-    background: darken($primary-color, 5%);
+    background: color.adjust($primary-color, $lightness: -5%);
   }
 
   &:active {

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Card.scss";
 import {
-  HeartIcon,
   CartIcon,
   CartFillIcon,
   CloseIcon,
@@ -13,6 +12,8 @@ import {
   type CartItem,
 } from "../../Utils/cartUtils";
 import Notification from "../Notification/Notification";
+import WishlistButton from "../WishlistButton/WishlistButton";
+import type { ProductDataType } from "../../Data/productsDataType";
 
 interface CardProps {
   id: number;
@@ -209,7 +210,7 @@ const Card: React.FC<CardProps> = ({ id }) => {
         {renderOldPrice()}
         {renderPrice()}
         <div className="product__content-list-item-active">
-          <HeartIcon className="product__content-list-item-heart-icon" />
+          <WishlistButton product={product as ProductDataType} size="small" />
           <div
             className="product__content-list-item-cart-icon"
             onClick={handleAddToCart}

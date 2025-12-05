@@ -1,3 +1,4 @@
+@use 'sass:color';
 @import '../../Utils/Color.scss';
 
 .frequentlyBought {
@@ -179,7 +180,7 @@
     transition: all 0.3s ease;
 
     &:hover:not(:disabled) {
-      background: darken($primary-color, 10%);
+      background: color.adjust($primary-color, $lightness: -10%);
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba($primary-color, 0.3);
     }

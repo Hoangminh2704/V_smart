@@ -9,25 +9,35 @@ import {
   RightIcon,
 } from "../../assets/svg/svg";
 import { getCartItemCount } from "../../Utils/cartUtils";
+import { getWishlistCount } from "../../Utils/wishlistUtils";
 import PopupHoverCart from "../PopupHoverCart/PopupHoverCart";
+import PopupHoverWishlist from "../PopupHoverWishlist/PopupHoverWishlist";
 
 const Header: React.FC = () => {
   const [activeItem, setActiveItem] = useState<number>(1);
   const [showCartPopup, setShowCartPopup] = useState<boolean>(false);
+  const [showWishlistPopup, setShowWishlistPopup] = useState<boolean>(false);
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [cartCount, setCartCount] = useState<number>(getCartItemCount());
+  const [wishlistCount, setWishlistCount] = useState<number>(getWishlistCount());
   const location = useLocation();
 
   useEffect(() => {
     const updateCartCount = () => {
       setCartCount(getCartItemCount());
     };
+    const updateWishlistCount = () => {
+      setWishlistCount(getWishlistCount());
+    };
     updateCartCount();
+    updateWishlistCount();
     window.addEventListener("storage", updateCartCount);
     window.addEventListener("cartUpdated", updateCartCount);
+    window.addEventListener("wishlistUpdated", updateWishlistCount);
     return () => {
       window.removeEventListener("storage", updateCartCount);
       window.removeEventListener("cartUpdated", updateCartCount);
+      window.removeEventListener("wishlistUpdated", updateWishlistCount);
     };
   }, []);
 
@@ -51,6 +61,14 @@ const Header: React.FC = () => {
 
   const handleCartMouseLeave = () => {
     setShowCartPopup(false);
+  };
+
+  const handleWishlistMouseEnter = () => {
+    setShowWishlistPopup(true);
+  };
+
+  const handleWishlistMouseLeave = () => {
+    setShowWishlistPopup(false);
   };
 
   const handleMenuToggle = () => {
@@ -101,6 +119,27 @@ const Header: React.FC = () => {
                 >
                   <SearchIcon className="header__search-icon" />
                 </button>
+              </div>
+              <div
+                className="header__right-wishlist-container"
+                onMouseEnter={handleWishlistMouseEnter}
+                onMouseLeave={handleWishlistMouseLeave}
+              >
+                <Link
+                  to="/wishlist"
+                  className="header__right-wishlist"
+                  onClick={handlePageChange}
+                >
+                  ❤️
+                  {wishlistCount > 0 && (
+                    <div className="header__right-wishlist-count">{wishlistCount}</div>
+                  )}
+                </Link>
+                {showWishlistPopup && (
+                  <div className="popup-hover-wishlist-wrapper">
+                    <PopupHoverWishlist />
+                  </div>
+                )}
               </div>
               <div
                 className="header__right-cart-container"
